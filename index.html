@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="Decode and inspect JSON Web Tokens privately in your browser. Your token is never uploaded."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>JWT Decoder – Decode JSON Web Tokens Online</title>
+    <script>
+      // Apply the theme before first paint to avoid a flash.
+      let theme = null
+      try {
+        theme = localStorage.getItem('theme')
+      } catch {
+        // Storage can be blocked; fall back to the system preference.
+      }
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : prefersDark)
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
