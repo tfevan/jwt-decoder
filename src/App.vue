@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import AppFooter from '@/components/layout/AppFooter.vue'
 import AppHeader from '@/components/layout/AppHeader.vue'
+import FaqSection from '@/components/layout/FaqSection.vue'
 import HeroSection from '@/components/layout/HeroSection.vue'
 import DecodedOutput from '@/components/token/DecodedOutput.vue'
 import SignatureVerifier from '@/components/token/SignatureVerifier.vue'
@@ -28,9 +29,16 @@ async function loadSample(): Promise<void> {
       aria-hidden="true"
     />
 
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:rounded-lg focus:bg-violet-600 focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to content
+    </a>
+
     <AppHeader />
 
-    <main class="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
+    <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
       <HeroSection />
 
       <div class="grid items-start gap-6 lg:grid-cols-2">
@@ -44,6 +52,8 @@ async function loadSample(): Promise<void> {
         </div>
         <DecodedOutput class="min-w-0" :jwt="decoded.jwt" :error="decoded.error" />
       </div>
+
+      <FaqSection />
     </main>
 
     <AppFooter />

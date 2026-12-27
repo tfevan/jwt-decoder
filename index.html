@@ -4,12 +4,40 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
+    <title>JWT Decoder – Decode &amp; Verify JSON Web Tokens Online</title>
     <meta
       name="description"
-      content="Decode and inspect JSON Web Tokens privately in your browser. Your token is never uploaded."
+      content="Free online JWT decoder. Decode, inspect and verify JSON Web Tokens privately in your browser. Your token is never uploaded."
     />
+    <meta name="author" content="Talha Faisal" />
+    <link rel="canonical" href="https://jwt.talhaf.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>JWT Decoder – Decode JSON Web Tokens Online</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jwt.talhaf.com/" />
+    <meta property="og:title" content="JWT Decoder – Decode &amp; Verify JSON Web Tokens" />
+    <meta
+      property="og:description"
+      content="Decode, inspect and verify JWTs privately in your browser."
+    />
+    <meta property="og:image" content="https://jwt.talhaf.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "JWT Decoder",
+        "url": "https://jwt.talhaf.com/",
+        "description": "Decode, inspect and verify JSON Web Tokens in the browser.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Talha Faisal", "url": "https://talhaf.com" }
+      }
+    </script>
     <script>
       // Apply the theme before first paint to avoid a flash.
       let theme = null
@@ -24,6 +52,7 @@
   </head>
   <body>
     <div id="app"></div>
+    <noscript>JWT Decoder needs JavaScript to decode tokens in your browser.</noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
