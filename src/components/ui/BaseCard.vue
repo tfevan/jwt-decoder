@@ -4,7 +4,7 @@ defineProps<{ title: string }>()
 
 <template>
   <section
-    class="flex min-h-96 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white/80 shadow-xl shadow-slate-900/5 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:shadow-black/30"
+    class="flex min-h-96 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white/80 shadow-xl shadow-slate-900/5 backdrop-blur transition focus-within:border-violet-500/60 dark:border-white/10 dark:bg-white/5 dark:shadow-black/30"
   >
     <header
       class="flex min-h-14 items-center justify-between gap-3 border-b border-slate-200 px-5 dark:border-white/10"
