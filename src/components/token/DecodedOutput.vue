@@ -1,23 +1,25 @@
 <script setup lang="ts">
+import ClaimsTable from '@/components/token/ClaimsTable.vue'
+import DecodedSection from '@/components/token/DecodedSection.vue'
+import TokenStatusBadge from '@/components/token/TokenStatusBadge.vue'
 import BaseCard from '@/components/ui/BaseCard.vue'
+import type { DecodedJwt } from '@/types/jwt'
 
-const parts = [
-  { label: 'Header', color: 'bg-rose-500' },
-  { label: 'Payload', color: 'bg-violet-500' },
-  { label: 'Signature', color: 'bg-cyan-500' },
-]
+defineProps<{ jwt: DecodedJwt | null; error: string }>()
 </script>
 
 <template>
   <BaseCard title="Decoded">
-    <div class="flex flex-1 flex-col items-center justify-center gap-5 text-center">
-      <p class="text-sm text-slate-500">The decoded token will appear here.</p>
-      <ul class="flex flex-wrap justify-center gap-4 text-xs font-medium">
-        <li v-for="part in parts" :key="part.label" class="flex items-center gap-1.5">
-          <span class="size-2 rounded-full" :class="part.color" />
-          {{ part.label }}
-        </li>
-      </ul>
+    <div v-if="jwt" class="space-y-5">
+      <TokenStatusBadge :payload="jwt.payload" />
+      <DecodedSection title="Header" :value="jwt.header" dot-class="bg-rose-500" />
+      <DecodedSection title="Payload" :value="jwt.payload" dot-class="bg-violet-500" />
+      <ClaimsTable :payload="jwt.payload" />
+    </div>
+
+    <div v-else class="flex flex-1 items-center justify-center text-center text-sm">
+      <p v-if="error" role="alert" class="text-rose-600 dark:text-rose-400">{{ error }}</p>
+      <p v-else class="text-slate-500">The decoded token will appear here.</p>
     </div>
   </BaseCard>
 </template>
